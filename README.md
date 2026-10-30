@@ -3,7 +3,7 @@
 Builds CoderDojo robot worksheet PDFs from markdown sheets and reusable snippets - no Google Docs.
 
 - Sheet sources: `sheets/`. Images are in `assets/` (`assets/<sheet>/` for a sheet's own, `assets/` for ones shared between sheets).
-- Built PDFs go to `sheets/` under `WORKSHEETS_NEXTCLOUD` (default `~/nextcloud/1-Areas/Orionrobots - coderdojo/robots-worksheets`;
+- Built PDFs go to `sheets/` under `WORKSHEETS_NEXTCLOUD` (default `~/nc/1-Areas/Orionrobots - coderdojo/robots-worksheets`;
   set the env var to put them elsewhere)
 - Notes / area router: `orionrobots_memories/20-areas/coderdojo/`; project log:
   `orionrobots_memories/10-projects/2026-10-11-coderdojo-worksheet-framework/`

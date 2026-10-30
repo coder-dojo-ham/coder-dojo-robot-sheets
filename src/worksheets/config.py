@@ -10,7 +10,7 @@ CACHE = REPO / ".cache"
 
 NEXTCLOUD = Path(os.environ.get(
     "WORKSHEETS_NEXTCLOUD",
-    Path.home() / "nextcloud/1-Areas/Orionrobots - coderdojo/robots-worksheets"))
+    Path.home() / "nc/1-Areas/Orionrobots - coderdojo/robots-worksheets"))
 ASSETS = REPO / "assets"
 OUTPUT = NEXTCLOUD / "sheets"
 
