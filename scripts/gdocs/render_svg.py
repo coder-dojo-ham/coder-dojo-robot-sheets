@@ -16,9 +16,11 @@ CSS_DPI = 96
 
 
 def size_in(svg_text):
-    w = re.search(r'width="([\d.]+)in"', svg_text).group(1)
-    h = re.search(r'height="([\d.]+)in"', svg_text).group(1)
-    return float(w), float(h)
+    """Width and height in inches; the root svg may give them in `in` or as bare/`px` CSS pixels (Inkscape)."""
+    def inches(attr):
+        value, unit = re.search(rf'<svg[^>]*?\s{attr}="([\d.]+)(in|px)?"', svg_text, re.DOTALL).groups()
+        return float(value) / (1 if unit == "in" else CSS_DPI)
+    return inches("width"), inches("height")
 
 
 def main(svg, out, ppi=262):
