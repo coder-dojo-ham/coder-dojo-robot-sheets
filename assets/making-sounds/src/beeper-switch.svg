@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="520 130 360 200" width="3.75in" height="2.08in">
+  <rect x="520" y="130" width="360" height="200" fill="#fff"/>
+  <image href="io-board.png" x="0" y="0" width="834" height="583"/>
+  <g fill="none" stroke="#e4002b" stroke-width="2.5" stroke-dasharray="6 3">
+    <rect x="614" y="205" width="90" height="90" rx="8"/>
+    <rect x="711" y="212" width="40" height="80" rx="8"/>
+  </g>
+  <g font-family="Arimo, Arial, sans-serif" font-weight="bold" font-size="14" fill="#e4002b">
+    <text x="575" y="160">1. Beeper</text>
+    <text x="700" y="160">2. Sound switch</text>
+  </g>
+  <g stroke="#e4002b" stroke-width="2.5">
+    <line x1="630" y1="166" x2="645" y2="198"/>
+    <line x1="731" y1="166" x2="731" y2="207"/>
+  </g>
+  <!-- the same icons as printed on the robot, repeated beside the words -->
+  <g id="speaker" fill="#000" stroke="#000" stroke-width="1.5" stroke-linejoin="round">
+    <g transform="translate(839 228)">
+      <polygon points="0,-5 7,-5 15,-12 15,12 7,5 0,5"/>
+      <path d="M19,-6 A8,8 0 0 1 19,6 M23,-11 A14,14 0 0 1 23,11" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(839 279)">
+      <polygon points="0,-5 7,-5 15,-12 15,12 7,5 0,5"/>
+      <path d="M19,-7 L31,7 M31,-7 L19,7" fill="none" stroke="#e4002b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

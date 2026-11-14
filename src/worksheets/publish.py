@@ -2,7 +2,8 @@
 
 Destination comes from GDRIVE_WORKSHEETS_DIR (environment or the git-ignored .env, see
 .env.example). It may be a path on this machine (a mount) or, on WSL where the drive is only
-mounted on the Windows side, a Windows path such as G:\\My Drive\\...: those go via powershell.exe.
+mounted on the Windows side, a Windows path such as G:\\My Drive\\...: if WSL has that drive mounted (wslpath -u) it is
+copied directly, otherwise via powershell.exe.
 Copying is idempotent: existing files are overwritten with the same content.
 With sheet names as arguments (`publish-sheets connecting-thonny`) only those PDFs are copied, so a sheet
 can go out without re-publishing others that have local changes nobody has reviewed yet.
@@ -49,7 +50,18 @@ def copy_local(pdfs, dest):
     if not dest.is_dir():
         sys.exit(f"{dest} is not a directory (is the drive mounted?)")
     for pdf in pdfs:
-        shutil.copy2(pdf, dest / pdf.name)
+        # copyfile, not copy2: copying xattrs/mtime fails with an I/O error from the Nextcloud (~/nc) mount
+        shutil.copyfile(pdf, dest / pdf.name)
+
+
+def mounted_path(dest):
+    """The WSL path of a Windows-style destination, or dest unchanged when it can't be translated."""
+    if not WINDOWS_PATH.match(dest):
+        return dest
+    try:
+        return subprocess.check_output(["wslpath", "-u", dest], text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return dest
 
 
 def _ps_quote(text):
@@ -86,9 +98,10 @@ def main():
     if missing or not pdfs:
         sys.exit(f"no PDF for {', '.join(p.name for p in missing) or 'anything'} in {OUTPUT}; run build-sheet first")
     dest = destination()
+    local = mounted_path(dest)
     # a mounted/local path wins; otherwise a Windows-style path is handed to powershell
-    if Path(dest).is_dir() or not WINDOWS_PATH.match(dest):
-        copy_local(pdfs, dest)
+    if Path(local).is_dir() or not WINDOWS_PATH.match(dest):
+        copy_local(pdfs, local)
     else:
         copy_via_powershell(pdfs, dest)
     print(f"copied {len(pdfs)} sheet(s) to {dest}: " + ", ".join(p.name for p in pdfs))

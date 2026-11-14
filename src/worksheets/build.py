@@ -24,6 +24,8 @@ from .verify import verify
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 INTRO_END = "<!-- /intro -->"
 STEP_HEADING = re.compile(r"<h2>(Step |Checkpoint)")
+# The first `## ` heading ends the cover; an attribute line above it (`{.newpage}`) belongs to the heading.
+FIRST_HEADING = re.compile(r"\n(?=(?:\{[^}\n]*\}\n)?## )")
 
 
 def split_sheet(text):
@@ -31,8 +33,8 @@ def split_sheet(text):
     meta = yaml.safe_load(match.group(1))
     body = text[match.end():]
     intro, _, rest = body.partition(INTRO_END)
-    cover, sep, steps = rest.partition("\n## ")
-    return meta, intro, cover, ("## " + steps) if sep else ""
+    parts = FIRST_HEADING.split(rest, maxsplit=1)
+    return meta, intro, parts[0], parts[1] if len(parts) > 1 else ""
 
 
 def mark_step_headings(html):

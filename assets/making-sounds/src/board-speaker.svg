@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 834 583" width="8.69in" height="6.07in">
+  <rect width="834" height="583" fill="#fff"/>
+  <image href="io-board.png" x="0" y="0" width="834" height="583"/>
+  <rect x="598" y="190" width="170" height="112" rx="12" fill="none" stroke="#e4002b" stroke-width="5" stroke-dasharray="12 6"/>
+  <text x="683" y="178" text-anchor="middle" font-family="Arimo, Arial, sans-serif" font-weight="bold" font-size="26" fill="#e4002b">Speaker</text>
+</svg>
