@@ -98,7 +98,7 @@ So there are two things to control:
 {.nobreak}
 ## Step 3 - Make two beeps
 
-Let’s play two different tones, with a short rest between them:
+Use the same two imports and `beeper = PWM(Pin(22))` line at the top of your file as in Step 2 (or add to the same file). Let’s play two different tones, with a short rest between them:
 
 ```python {hl="2,3,4,5,6,7,8,9,10"}
 try:
@@ -161,7 +161,7 @@ Try changing `SOFT` to a smaller number. How quiet can you go before you can’t
 
 A `for` loop can slide the tone from one value to another. This sweeps up from 300 to 900 in steps of 10:
 
-```python {note="3|range|From 300, up to (not including) 900, in steps of 10"}
+```python {note="3|range|Start at 300, stop before 900, step 10"}
 try:
     beeper.duty_u16(32768)
     for tone in range(300, 900, 10):
