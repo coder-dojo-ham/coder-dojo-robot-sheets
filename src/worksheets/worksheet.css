@@ -75,3 +75,7 @@ img.emoji { height: 1.05em; width: 1.05em; vertical-align: -0.15em; }
 .code.err, .code.err .ln { color: #f00; background: none; padding-left: 0; }
 .code.noted { margin-right: 70mm; }
 img.emoji + img.emoji { margin-left: .12em; }
+
+/* Markdown tables (note charts); the cover's fact bar keeps its own style */
+table:not(.facts) { border-collapse: collapse; margin: 0 0 4mm; break-inside: avoid; }
+table:not(.facts) th, table:not(.facts) td { border: 0.5pt solid #888; padding: 1mm 2.5mm; text-align: left; }
