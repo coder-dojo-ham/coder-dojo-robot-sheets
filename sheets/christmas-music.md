@@ -3,9 +3,9 @@ title: Christmas music
 difficulty: 3
 language: MicroPython
 requires: Laptop with Thonny and a Robot
-version: "0.1"
-draft: true  # not yet reviewed; /dojo/christmas is not live
+version: "1.0"
 link: https://orionrobots.co.uk/dojo/christmas
+pdf_link: https://drive.google.com/file/d/1WWMCv00XrGVMJ5ayw8fNBW0ioB2DG1Bm/view  # the published PDF in the shared drive
 hero: [christmas-robot.png]
 ---
 Your robot can sing 🎄. We start with one beep and finish with a whole Christmas song.
